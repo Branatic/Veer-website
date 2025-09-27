@@ -113,17 +113,17 @@ export default function Contact() {
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <Card className="shadow-elevation hover:shadow-glow transition-smooth animate-fade-in">
-            <CardHeader>
-              <CardTitle className="text-2xl text-foreground">Send Us a Message</CardTitle>
-              <p className="text-muted-foreground">
+            <CardHeader className="px-4 sm:px-6">
+              <CardTitle className="text-xl sm:text-2xl text-foreground">Send Us a Message</CardTitle>
+              <p className="text-sm sm:text-base text-muted-foreground">
                 Fill out the form below and we'll get back to you within 24 hours.
               </p>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
+            <CardContent className="px-4 sm:px-6">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Full Name *</Label>
+                    <Label htmlFor="name" className="text-sm">Full Name *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -131,11 +131,11 @@ export default function Contact() {
                       onChange={handleInputChange}
                       placeholder="Enter your full name"
                       required
-                      className="transition-smooth focus:ring-primary"
+                      className="transition-smooth focus:ring-primary h-11"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email Address *</Label>
+                    <Label htmlFor="email" className="text-sm">Email Address *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -144,14 +144,14 @@ export default function Contact() {
                       onChange={handleInputChange}
                       placeholder="Enter your email"
                       required
-                      className="transition-smooth focus:ring-primary"
+                      className="transition-smooth focus:ring-primary h-11"
                     />
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number *</Label>
+                    <Label htmlFor="phone" className="text-sm">Phone Number *</Label>
                     <Input
                       id="phone"
                       name="phone"
@@ -160,17 +160,17 @@ export default function Contact() {
                       onChange={handleInputChange}
                       placeholder="+91-XXXXXXXXXX"
                       required
-                      className="transition-smooth focus:ring-primary"
+                      className="transition-smooth focus:ring-primary h-11"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="service">Service Interested In</Label>
+                    <Label htmlFor="service" className="text-sm">Service Interested In</Label>
                     <select
                       id="service"
                       name="service"
                       value={formData.service}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 border border-input rounded-md bg-background text-foreground transition-smooth focus:ring-2 focus:ring-primary focus:border-transparent"
+                      className="w-full h-11 px-3 py-2 text-sm border border-input rounded-md bg-background text-foreground transition-smooth focus:ring-2 focus:ring-primary focus:border-transparent"
                     >
                       <option value="">Select a service</option>
                       {services.map((service) => (
@@ -183,33 +183,33 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message">Message *</Label>
+                  <Label htmlFor="message" className="text-sm">Message *</Label>
                   <Textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
                     placeholder="Tell us about your project requirements..."
-                    rows={5}
+                    rows={4}
                     required
-                    className="transition-smooth focus:ring-primary"
+                    className="transition-smooth focus:ring-primary text-sm"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full gradient-primary text-white hover:shadow-glow transition-smooth"
+                  className="w-full h-12 gradient-primary text-white hover:shadow-glow transition-smooth"
                 >
                   {isSubmitting ? (
                     <>
                       <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                      Sending Message...
+                      <span className="text-sm sm:text-base">Sending Message...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4 mr-2" />
-                      Send Message
+                      <span className="text-sm sm:text-base">Send Message</span>
                     </>
                   )}
                 </Button>
@@ -295,41 +295,41 @@ export default function Contact() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-6">
-            <Card className="p-6">
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+            <Card className="p-4 sm:p-6">
               <CardContent className="p-0">
-                <h3 className="text-lg font-semibold text-foreground mb-3">How long does a typical project take?</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-3">How long does a typical project take?</h3>
+                <p className="text-sm sm:text-base text-muted-foreground">
                   Project duration varies based on scope and complexity. Digital meter installations typically 
                   take 2-6 months, while cable works can range from 3-8 months depending on coverage area.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="p-6">
+            <Card className="p-4 sm:p-6">
               <CardContent className="p-0">
-                <h3 className="text-lg font-semibold text-foreground mb-3">Do you provide warranties on installations?</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-3">Do you provide warranties on installations?</h3>
+                <p className="text-sm sm:text-base text-muted-foreground">
                   Yes, we provide comprehensive warranties on all our installations. Digital meters come with 
                   5-year warranties, cable works have 3-year warranties, and IT solutions include 1-year support.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="p-6">
+            <Card className="p-4 sm:p-6">
               <CardContent className="p-0">
-                <h3 className="text-lg font-semibold text-foreground mb-3">Are your installations government certified?</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-3">Are your installations government certified?</h3>
+                <p className="text-sm sm:text-base text-muted-foreground">
                   Absolutely. All our installations meet government standards and regulatory requirements. 
                   We hold necessary certifications and licenses for all types of infrastructure work.
                 </p>
               </CardContent>
             </Card>
             
-            <Card className="p-6">
+            <Card className="p-4 sm:p-6">
               <CardContent className="p-0">
-                <h3 className="text-lg font-semibold text-foreground mb-3">Do you offer maintenance services?</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-3">Do you offer maintenance services?</h3>
+                <p className="text-sm sm:text-base text-muted-foreground">
                   Yes, we provide ongoing maintenance and support services for all our installations. 
                   This includes regular inspections, troubleshooting, and preventive maintenance.
                 </p>

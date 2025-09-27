@@ -60,6 +60,10 @@
 
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Mobile optimizations */
+    --mobile-padding: 1rem;
+    --desktop-padding: 2rem;
 
     --radius: 0.75rem;
 

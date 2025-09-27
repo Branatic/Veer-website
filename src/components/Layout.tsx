@@ -29,12 +29,12 @@ export function Layout({ children }: LayoutProps) {
           <nav className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 gradient-primary rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">V</span>
+              <div className="w-8 h-8 md:w-10 md:h-10 gradient-primary rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-lg md:text-xl">V</span>
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-lg text-foreground leading-tight">VIJAYRACHNA</span>
-                <span className="text-xs text-muted-foreground leading-tight">INFRA SOLUTIONS</span>
+                <span className="font-bold text-sm md:text-lg text-foreground leading-tight">VIJAYRACHNA</span>
+                <span className="text-xs text-muted-foreground leading-tight hidden sm:block">INFRA SOLUTIONS</span>
               </div>
             </Link>
 
@@ -67,21 +67,21 @@ export function Layout({ children }: LayoutProps) {
 
           {/* Mobile Navigation */}
           {isMenuOpen && (
-            <div className="md:hidden py-4 border-t border-border animate-fade-in">
-              <div className="flex flex-col space-y-4">
+            <div className="md:hidden py-6 border-t border-border animate-fade-in bg-background/95 backdrop-blur-sm">
+              <div className="flex flex-col space-y-6">
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
                     to={item.path}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`text-sm font-medium transition-smooth hover:text-primary ${
+                    className={`text-base font-medium transition-smooth hover:text-primary py-2 ${
                       isActive(item.path) ? 'text-primary' : 'text-muted-foreground'
                     }`}
                   >
                     {item.name}
                   </Link>
                 ))}
-                <Button variant="default" size="sm" className="gradient-primary text-white w-fit">
+                <Button variant="default" size="lg" className="gradient-primary text-white w-full mt-4">
                   Get Quote
                 </Button>
               </div>
