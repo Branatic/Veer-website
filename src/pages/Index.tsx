@@ -121,31 +121,34 @@ const Index = () => {
           <img
             src={heroImage}
             alt="Digital Infrastructure"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover scale-105"
           />
-          <div className="absolute inset-0 gradient-hero opacity-85"></div>
+          <div className="absolute inset-0 gradient-hero opacity-90"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/20"></div>
         </div>
         
-        <div className="relative z-10 container mx-auto px-4 text-center text-white">
-          <Badge className="mb-6 bg-white/20 text-white border-white/30 animate-fade-in">
-            Leading Infrastructure Solutions Provider
+        <div className="relative z-10 container mx-auto px-6 text-center text-white">
+          <Badge className="mb-8 glass text-white border-white/30 animate-fade-in text-sm font-medium px-6 py-2">
+            ✨ Leading Infrastructure Solutions Provider
           </Badge>
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in leading-tight">
-            VIJAYRACHNA<br />
-            <span className="text-secondary">INFRA SOLUTIONS</span>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-8 animate-fade-in leading-[0.9] tracking-tight">
+            <span className="block">VIJAYRACHNA</span>
+            <span className="block text-gradient bg-gradient-to-r from-secondary to-secondary-variant bg-clip-text text-transparent">
+              INFRA SOLUTIONS
+            </span>
           </h1>
-          <p className="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto opacity-90 animate-slide-up px-4">
+          <p className="text-xl sm:text-2xl md:text-3xl mb-12 max-w-4xl mx-auto opacity-95 animate-slide-up px-4 leading-relaxed font-light">
             Modernizing India's digital infrastructure with smart meter installations, 
             cable works, and comprehensive IT solutions across Bhopal, Bhind, and Morena.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-scale-in px-4">
-            <Button size="lg" className="bg-secondary text-white hover:bg-secondary/90 hover:shadow-glow transition-smooth w-full sm:w-auto">
-              <Phone className="w-5 h-5 mr-2" />
+          <div className="flex flex-col sm:flex-row gap-6 justify-center animate-scale-in px-4 max-w-md sm:max-w-none mx-auto">
+            <Button size="xl" variant="premium" className="w-full sm:w-auto shadow-2xl hover:scale-105">
+              <Phone className="w-5 h-5 mr-3" />
               <span className="hidden sm:inline">Get Free Consultation</span>
               <span className="sm:hidden">Get Quote</span>
             </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 w-full sm:w-auto">
-              <ArrowRight className="w-5 h-5 mr-2" />
+            <Button size="xl" variant="glass" className="w-full sm:w-auto">
+              <ArrowRight className="w-5 h-5 mr-3" />
               <span className="hidden sm:inline">View Our Projects</span>
               <span className="sm:hidden">Projects</span>
             </Button>
@@ -154,16 +157,16 @@ const Index = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+      <section className="py-24 gradient-subtle">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, index) => (
-              <Card key={index} className="text-center p-4 md:p-6 hover:shadow-glow transition-smooth animate-scale-in">
-                <CardContent className="p-0">
-                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">
+              <Card key={index} className="text-center group card-hover shadow-lg border-0 animate-scale-in">
+                <CardContent className="p-8">
+                  <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-gradient mb-3 group-hover:scale-110 transition-elegant">
                     {stat.value}{stat.suffix}
                   </div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
+                  <div className="text-sm sm:text-base text-muted-foreground font-medium">{stat.label}</div>
                 </CardContent>
               </Card>
             ))}
@@ -172,54 +175,58 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 bg-muted">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 animate-fade-in">
-              Our <span className="gradient-primary bg-clip-text text-transparent">Services</span>
+      <section className="py-32 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <Badge className="mb-6 bg-primary/10 text-primary border-primary/20 px-4 py-2">
+              Premium Services
+            </Badge>
+            <h2 className="text-4xl md:text-6xl font-bold text-foreground mb-6 animate-fade-in">
+              Our <span className="text-gradient">Services</span>
             </h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-slide-up">
+            <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto animate-slide-up leading-relaxed">
               Comprehensive infrastructure solutions designed to meet the evolving needs of modern India.
             </p>
           </div>
           
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid lg:grid-cols-3 gap-8 lg:gap-10">
             {services.map((service, index) => (
-              <Card key={index} className="overflow-hidden hover:shadow-glow transition-smooth group animate-fade-in">
-                <div className="relative h-40 sm:h-48 overflow-hidden">
+              <Card key={index} className="overflow-hidden group card-hover shadow-xl border-0 animate-fade-in">
+                <div className="relative h-64 overflow-hidden">
                   <img
                     src={service.image}
                     alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-smooth"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-elegant duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                  <service.icon className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-6 h-6 sm:w-8 sm:h-8 text-white" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                  <div className="absolute inset-0 bg-primary/20 group-hover:bg-primary/30 transition-elegant"></div>
+                  <service.icon className="absolute bottom-6 right-6 w-10 h-10 text-white drop-shadow-lg" />
                 </div>
-                <CardContent className="p-4 sm:p-6">
-                  <h3 className="text-lg sm:text-xl font-semibold text-foreground mb-3">{service.title}</h3>
-                  <p className="text-sm sm:text-base text-muted-foreground mb-4">{service.description}</p>
-                  <div className="space-y-2 mb-4">
+                <CardContent className="p-8">
+                  <h3 className="text-2xl font-bold text-foreground mb-4 group-hover:text-primary transition-elegant">{service.title}</h3>
+                  <p className="text-base text-muted-foreground mb-6 leading-relaxed">{service.description}</p>
+                  <div className="space-y-3 mb-8">
                     {service.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-center text-xs sm:text-sm text-muted-foreground">
-                        <CheckCircle className="w-3 h-3 sm:w-4 sm:h-4 text-primary mr-2 flex-shrink-0" />
-                        {feature}
+                      <div key={idx} className="flex items-center text-sm text-muted-foreground">
+                        <CheckCircle className="w-5 h-5 text-primary mr-3 flex-shrink-0" />
+                        <span className="font-medium">{feature}</span>
                       </div>
                     ))}
                   </div>
-                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-smooth text-sm sm:text-base">
+                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-elegant shadow-md">
                     Learn More
-                    <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-2" />
+                    <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-elegant" />
                   </Button>
                 </CardContent>
               </Card>
             ))}
           </div>
           
-          <div className="text-center mt-12">
+          <div className="text-center mt-16">
             <Link to="/services">
-              <Button size="lg" className="gradient-primary text-white hover:shadow-glow transition-smooth">
+              <Button size="xl" variant="premium" className="shadow-2xl hover:scale-105">
                 View All Services
-                <ArrowRight className="w-5 h-5 ml-2" />
+                <ArrowRight className="w-5 h-5 ml-3" />
               </Button>
             </Link>
           </div>
@@ -286,25 +293,36 @@ const Index = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <Card className="gradient-hero p-6 md:p-12 text-center text-white">
-            <CardContent className="p-0">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
-                Ready to Transform Your Infrastructure?
+      <section className="py-32 bg-background">
+        <div className="container mx-auto px-6">
+          <Card className="gradient-hero shadow-2xl border-0 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-infrastructure/20"></div>
+            <CardContent className="relative p-16 text-center text-white">
+              <div className="absolute top-8 left-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+              <div className="absolute bottom-8 right-8 w-24 h-24 bg-secondary/20 rounded-full blur-2xl"></div>
+              
+              <Badge className="mb-8 glass text-white border-white/30 px-6 py-2 text-sm">
+                🚀 Transform Your Infrastructure
+              </Badge>
+              
+              <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-8 leading-tight">
+                Ready to <span className="text-secondary">Revolutionize</span><br />
+                Your Infrastructure?
               </h2>
-              <p className="text-base sm:text-lg md:text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+              
+              <p className="text-lg sm:text-xl md:text-2xl mb-12 opacity-95 max-w-4xl mx-auto leading-relaxed font-light">
                 Get in touch with our experts for a free consultation and discover how we can 
                 modernize your infrastructure with cutting-edge solutions.
               </p>
-              <div className="flex flex-col gap-4 justify-center">
-                <Button size="lg" className="bg-secondary text-white hover:bg-secondary/90 w-full sm:w-auto">
-                  <Phone className="w-5 h-5 mr-2" />
+              
+              <div className="flex flex-col sm:flex-row gap-6 justify-center max-w-md sm:max-w-none mx-auto">
+                <Button size="xl" variant="secondary" className="shadow-2xl hover:scale-105 w-full sm:w-auto">
+                  <Phone className="w-5 h-5 mr-3" />
                   <span className="hidden sm:inline">Call: +91-XXXXXXXXXX</span>
                   <span className="sm:hidden">Call Now</span>
                 </Button>
-                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 w-full sm:w-auto">
-                  <Mail className="w-5 h-5 mr-2" />
+                <Button size="xl" variant="glass" className="w-full sm:w-auto">
+                  <Mail className="w-5 h-5 mr-3" />
                   Get Free Quote
                 </Button>
               </div>
