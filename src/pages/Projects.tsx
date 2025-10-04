@@ -1,5 +1,7 @@
-import { MapPin, Calendar, Users, CheckCircle } from 'lucide-react';
+import { MapPin, Calendar, Users, CheckCircle, Download, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import digitalMetersImg from '@/assets/hero-digital-meters.jpg';
 import cableWorksImg from '@/assets/cable-works.jpg';
@@ -118,10 +120,10 @@ export default function Projects() {
   ];
 
   const stats = [
-    { label: 'Total Projects', value: '500+', description: 'Successfully completed across all categories' },
-    { label: 'Smart Meters Installed', value: '15,000+', description: 'Digital meters across Bhopal, Bhind, and Morena' },
-    { label: 'Network Coverage', value: '200+ km', description: 'Fiber and cable infrastructure laid' },
-    { label: 'Websites Developed', value: '100+', description: 'Custom web solutions delivered' }
+    { label: 'Total Projects', value: '100+', description: 'Successfully completed across all categories' },
+    { label: 'Smart Meters Installed', value: '5,000+', description: 'AMI Projects across PAN India' },
+    { label: 'Transmission Lines', value: '100 km', description: 'Power distribution infrastructure' },
+    { label: 'Years Experience', value: '5+', description: 'Leading in Energy & Infrastructure' }
   ];
 
   const getStatusColor = (status: string) => {
@@ -152,18 +154,16 @@ export default function Projects() {
 
   return (
     <div className="py-16">
-      {/* Hero Section */}
       <section className="container mx-auto px-4 text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">
           Our <span className="gradient-primary bg-clip-text text-transparent">Projects</span>
         </h1>
         <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-slide-up">
-          Showcasing our successful infrastructure projects across Bhopal, Bhind, and Morena. 
-          Each project demonstrates our commitment to quality and innovation.
+          Showcasing our successful AMI Projects and Transmission Lines across PAN India. 
+          5000+ smart meters installed and 100+ projects completed with excellence.
         </p>
       </section>
 
-      {/* Stats Section */}
       <section className="container mx-auto px-4 mb-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
@@ -178,7 +178,6 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* Projects Grid */}
       <section className="container mx-auto px-4 mb-16">
         <div className="grid lg:grid-cols-2 gap-8">
           {projects.map((project, index) => (
@@ -188,6 +187,7 @@ export default function Projects() {
                   src={project.image}
                   alt={project.title}
                   className="w-full h-48 object-cover"
+                  loading="lazy"
                 />
                 <div className="absolute top-4 left-4 flex gap-2">
                   <Badge className={getCategoryColor(project.category)}>
@@ -246,7 +246,6 @@ export default function Projects() {
         </div>
       </section>
 
-      {/* Case Study CTA */}
       <section className="bg-muted py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-foreground mb-4">Need a Detailed Case Study?</h2>
@@ -255,17 +254,22 @@ export default function Projects() {
             timelines, and outcomes. Perfect for planning your own infrastructure projects.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-6 py-3 gradient-primary text-white rounded-lg font-semibold hover:shadow-glow transition-smooth">
-              Download Project Portfolio
-            </button>
-            <button className="px-6 py-3 border border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition-smooth">
-              Schedule Site Visit
-            </button>
+            <Link to="/brochure">
+              <Button size="lg" className="gradient-primary text-white hover:shadow-glow transition-smooth w-full">
+                <Download className="w-5 h-5 mr-2" />
+                Download Project Portfolio
+              </Button>
+            </Link>
+            <Link to="/contact">
+              <Button size="lg" variant="outline" className="w-full">
+                <ArrowRight className="w-5 h-5 mr-2" />
+                Schedule Site Visit
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Client Testimonials */}
       <section className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-foreground mb-4">What Our Clients Say</h2>
@@ -275,7 +279,7 @@ export default function Projects() {
         </div>
         
         <div className="grid md:grid-cols-3 gap-8">
-          <Card className="p-6">
+          <Card className="p-6 animate-fade-in">
             <CardContent className="p-0">
               <div className="flex items-center mb-4">
                 <Users className="w-8 h-8 text-primary mr-3" />
@@ -291,7 +295,7 @@ export default function Projects() {
             </CardContent>
           </Card>
           
-          <Card className="p-6">
+          <Card className="p-6 animate-fade-in">
             <CardContent className="p-0">
               <div className="flex items-center mb-4">
                 <Users className="w-8 h-8 text-primary mr-3" />
@@ -307,7 +311,7 @@ export default function Projects() {
             </CardContent>
           </Card>
           
-          <Card className="p-6">
+          <Card className="p-6 animate-fade-in">
             <CardContent className="p-0">
               <div className="flex items-center mb-4">
                 <Users className="w-8 h-8 text-primary mr-3" />

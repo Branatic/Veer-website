@@ -30,21 +30,30 @@ export default function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    const form = e.target as HTMLFormElement;
+    const data = new FormData(form);
     
-    toast({
-      title: "Message Sent Successfully!",
-      description: "Thank you for contacting us. We'll get back to you within 24 hours.",
-    });
-    
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      service: '',
-      message: ''
-    });
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        body: data,
+      });
+      
+      if (response.ok) {
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Thank you for contacting us. We'll get back to you within 24 hours.",
+        });
+        setFormData({ name: '', email: '', phone: '', service: '', message: '' });
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again or call us directly.",
+      });
+    }
     
     setIsSubmitting(false);
   };
@@ -54,7 +63,7 @@ export default function Contact() {
       icon: MapPin,
       title: 'Our Office',
       details: [
-        'Vijayrachna Infra Solutions Pvt. Ltd.',
+        'VIJAYRACHNA INFRA SOLUTIONS PRIVATE LIMITED',
         'Bhopal, Madhya Pradesh 462001',
         'India'
       ]
@@ -63,8 +72,8 @@ export default function Contact() {
       icon: Phone,
       title: 'Call Us',
       details: [
-        '+91-XXXXXXXXXX',
-        '+91-XXXXXXXXXX',
+        '+91-9660664782',
+        'Available for consultations',
         'Mon-Sat: 9:00 AM - 6:00 PM'
       ]
     },
@@ -72,9 +81,9 @@ export default function Contact() {
       icon: Mail,
       title: 'Email Us',
       details: [
-        'info@vijayrachnainfra.com',
-        'projects@vijayrachnainfra.com',
-        'support@vijayrachnainfra.com'
+        'officevijayrachnagroup@gmail.com',
+        'For project inquiries',
+        'Quick response guaranteed'
       ]
     },
     {
@@ -89,8 +98,8 @@ export default function Contact() {
   ];
 
   const services = [
-    'Digital Meter Installation',
-    'Cable Works & Fiber Installation',
+    'Smart Meter Installation (AMI Project)',
+    'Transmission Lines',
     'IT & Web Solutions',
     'Infrastructure Consulting',
     'Other'
@@ -98,7 +107,6 @@ export default function Contact() {
 
   return (
     <div className="py-16">
-      {/* Hero Section */}
       <section className="container mx-auto px-4 text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6 animate-fade-in">
           Get In <span className="gradient-primary bg-clip-text text-transparent">Touch</span>
@@ -111,8 +119,7 @@ export default function Contact() {
 
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <Card className="shadow-elevation hover:shadow-glow transition-smooth animate-fade-in">
+          <Card className="shadow-lg hover:shadow-glow transition-smooth animate-fade-in">
             <CardHeader className="px-4 sm:px-6">
               <CardTitle className="text-xl sm:text-2xl text-foreground">Send Us a Message</CardTitle>
               <p className="text-sm sm:text-base text-muted-foreground">
@@ -120,7 +127,20 @@ export default function Contact() {
               </p>
             </CardHeader>
             <CardContent className="px-4 sm:px-6">
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+              <form 
+                name="contact" 
+                method="POST" 
+                netlify-honeypot="bot-field"
+                data-netlify="true"
+                onSubmit={handleSubmit} 
+                className="space-y-4 sm:space-y-6"
+              >
+                <input type="hidden" name="form-name" value="contact" />
+                <p className="hidden">
+                  <label>
+                    Don't fill this out if you're human: <input name="bot-field" />
+                  </label>
+                </p>
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-sm">Full Name *</Label>
@@ -217,7 +237,6 @@ export default function Contact() {
             </CardContent>
           </Card>
 
-          {/* Contact Information */}
           <div className="space-y-6 animate-slide-up">
             {contactInfo.map((info, index) => (
               <Card key={index} className="p-6 hover:shadow-glow transition-smooth">
@@ -241,18 +260,17 @@ export default function Contact() {
               </Card>
             ))}
 
-            {/* Quick Actions */}
             <Card className="p-6 gradient-hero text-white">
               <CardContent className="p-0">
                 <h3 className="text-lg font-semibold mb-4">Need Immediate Assistance?</h3>
                 <div className="space-y-3">
                   <Button variant="secondary" className="w-full bg-white text-primary hover:bg-white/90">
                     <Phone className="w-4 h-4 mr-2" />
-                    Call Now: +91-XXXXXXXXXX
+                    Call Now: +91-9660664782
                   </Button>
-                  <Button variant="outline" className="w-full border-white text-white hover:bg-white/10">
+                  <Button variant="secondary" className="w-full bg-white text-primary hover:bg-white/90">
                     <Mail className="w-4 h-4 mr-2" />
-                    Email: info@vijayrachnainfra.com
+                    Email: officevijayrachnagroup@gmail.com
                   </Button>
                 </div>
               </CardContent>
@@ -260,9 +278,8 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Google Maps */}
         <section className="mt-16">
-          <Card className="overflow-hidden shadow-elevation">
+          <Card className="overflow-hidden shadow-lg">
             <CardHeader>
               <CardTitle className="text-2xl text-foreground">Find Our Office</CardTitle>
               <p className="text-muted-foreground">
@@ -272,7 +289,7 @@ export default function Contact() {
             <CardContent className="p-0">
               <div className="relative h-96 bg-muted">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.8924341563156!2d77.4126!3d23.2599!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c428f8fd68fbd%3A0x2155716d572d4f8c!2sBhopal%2C%20Madhya%20Pradesh%2C%20India!5e0!3m2!1sen!2sus!4v1635456789!5m2!1sen!2sus"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.8924341563156!2d78.788271!3d26.566171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDMzJzU4LjIiTiA3OMKwNDcnMTcuOCJF!5e0!3m2!1sen!2sin!4v1635456789!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -286,7 +303,6 @@ export default function Contact() {
           </Card>
         </section>
 
-        {/* FAQ Section */}
         <section className="mt-16">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-foreground mb-4">Frequently Asked Questions</h2>
